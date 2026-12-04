@@ -42,7 +42,7 @@ then hands you one FBX for Roblox Studio and the colour palette.
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/<your-github-user>/roblox-model-forge.git
+git clone https://github.com/rifqioe/roblox-model-forge.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force roblox-model-forge\skills\* "$HOME\.claude\skills\"
 ```
@@ -50,7 +50,7 @@ Copy-Item -Recurse -Force roblox-model-forge\skills\* "$HOME\.claude\skills\"
 macOS / Linux:
 
 ```bash
-git clone https://github.com/<your-github-user>/roblox-model-forge.git
+git clone https://github.com/rifqioe/roblox-model-forge.git
 mkdir -p ~/.claude/skills
 cp -r roblox-model-forge/skills/* ~/.claude/skills/
 ```
