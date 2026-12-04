@@ -1,0 +1,18 @@
+{
+  "name": "roblox-model-forge",
+  "version": "1.0.0",
+  "description": "Turn a reference image or reference sheet of a character, creature, pet or prop into a clean, low-poly Roblox model split into colourable parts, in your own Blender with a local image-to-3D model (Hunyuan3D-2), exported as one FBX with a colour palette. Fork of UIverse's claude-roblox-blender-skill-uiverse (MIT).",
+  "author": {
+    "name": "rifqioe",
+    "url": "https://github.com/rifqioe"
+  },
+  "homepage": "https://github.com/rifqioe/roblox-model-forge",
+  "repository": "https://github.com/rifqioe/roblox-model-forge",
+  "license": "MIT",
+  "keywords": [
+    "skill",
+    "roblox",
+    "blender",
+    "3d-model"
+  ]
+}

@@ -12,7 +12,7 @@ then hands you one FBX for Roblox Studio and the colour palette.
 
 | Skill | What it makes |
 |---|---|
-| [`roblox-model-forge`](skills/roblox-model-forge/SKILL.md) | Reference image → low-poly Roblox model, one mesh per colourable part, one FBX + hex palette. |
+| [`roblox-model-forge`](SKILL.md) | Reference image → low-poly Roblox model, one mesh per colourable part, one FBX + hex palette. |
 
 ## Contents
 
@@ -39,29 +39,30 @@ then hands you one FBX for Roblox Studio and the colour palette.
 
 ## Install
 
-Windows (PowerShell):
-
-```powershell
-git clone https://github.com/rifqioe/roblox-model-forge.git
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force roblox-model-forge\skills\* "$HOME\.claude\skills\"
-```
-
-macOS / Linux:
+From the [claude-skills](https://github.com/rifqioe/claude-skills) plugin marketplace, in a normal terminal:
 
 ```bash
-git clone https://github.com/rifqioe/roblox-model-forge.git
-mkdir -p ~/.claude/skills
-cp -r roblox-model-forge/skills/* ~/.claude/skills/
+claude plugin marketplace add rifqioe/claude-skills
+claude plugin install roblox-model-forge@claude-skills
+```
+
+Inside a Claude Code session the same works as `/plugin marketplace add rifqioe/claude-skills` and
+`/plugin install roblox-model-forge@claude-skills`. In the Claude apps: Customize > Plugins > Add marketplace.
+The [claude-skills README](https://github.com/rifqioe/claude-skills#install) has help for Windows PATH problems and updates.
+
+Or by hand, as a personal skill:
+
+```powershell
+git clone https://github.com/rifqioe/roblox-model-forge.git "$HOME\.claude\skills\roblox-model-forge"
 ```
 
 Then tell the skill where Hunyuan3D is: install it at `E:\AI\Hunyuan3D2_WinPortable`, or set the `HY3D_ROOT`
 environment variable to your install folder. Restart Claude Code.
 
-Check the Blender side works (no GPU or Hunyuan3D needed):
+Check the Blender side works (no GPU or Hunyuan3D needed), from a clone of this repo:
 
 ```powershell
-blender -b --factory-startup --python "$HOME\.claude\skills\roblox-model-forge\scripts\selftest_blender.py" -- "$env:TEMP\rmf_selftest"
+blender -b --factory-startup --python roblox-model-forge\scripts\selftest_blender.py -- "$env:TEMP\rmf_selftest"
 ```
 
 It ends with `PASS` or `FAIL`.
@@ -73,7 +74,7 @@ It ends with `PASS` or `FAIL`.
 3. Open Claude Code in an empty folder, drop in the reference sheet and say:
 
    ```
-   /roblox-model-forge Make this into a Roblox model with separate parts for body, eyes, teeth, tongue, nose and claws.
+   Use the roblox-model-forge skill to make this into a Roblox model with separate parts for body, eyes, teeth, tongue, nose and claws.
    Use clean low-poly topology. Show me check renders before you export.
    ```
 
@@ -107,7 +108,7 @@ scales and repairs the mesh, removes floating chips, splits the parts, rebuilds 
 | 8 | Check and export one FBX, one mesh per part, shared origin, 1 BU = 1 stud | `export_parts_fbx.py` |
 | 9 | Palette as hex codes, then colour (and optionally stud) in Studio | `palette.py`, `apply_palette.luau`, `roblox_studs.luau` |
 
-Every setting and a troubleshooting table: [`skills/roblox-model-forge/reference.md`](skills/roblox-model-forge/reference.md).
+Every setting and a troubleshooting table: [`reference.md`](reference.md).
 A worked example from the original project (reference, input crop and FBX) is in [`examples/voxel-bear`](examples/voxel-bear).
 
 ## Rules for a clean model
